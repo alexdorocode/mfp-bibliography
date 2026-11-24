@@ -1231,9 +1231,14 @@ def _audit_quickgo_snapshot_coverage(
     zero_annot_proteins: Set[str] = set()
 
     with quickgo_file.open("r", encoding="utf-8", newline="") as f:
-        sample = f.read(2048)
+        first_line = f.readline()
         f.seek(0)
-        delimiter = "\t" if ("\t" in sample and "," not in sample) else ","
+        if quickgo_file.suffix.lower() in (".tsv", ".tab"):
+            delimiter = "\t"
+        elif "\t" in first_line and ("," not in first_line or first_line.count("\t") >= first_line.count(",")):
+            delimiter = "\t"
+        else:
+            delimiter = ","
         reader = csv.DictReader(f, delimiter=delimiter)
         for row in reader:
             raw_acc = (row.get("accession") or row.get("uniprot_accession") or "").strip()
@@ -1247,14 +1252,17 @@ def _audit_quickgo_snapshot_coverage(
                 matched_pid = uniprot_to_protein[raw_acc]
 
             if matched_pid:
-                if status in ("annotations_available", "linked_in_quickgo"):
-                    linked_proteins.add(matched_pid)
-                elif status in ("unlinked_in_database", "unlinked_in_quickgo") or not raw_prot:
-                    unlinked_proteins.add(matched_pid)
-                elif status in ("zero_annotations_found", "zero_annotations"):
+                # Explicit status takes absolute precedence over empty link identifiers
+                if status in ("zero_annotations_found", "zero_annotations"):
                     zero_annot_proteins.add(matched_pid)
+                elif status in ("annotations_available", "linked_in_quickgo"):
+                    linked_proteins.add(matched_pid)
+                elif status in ("unlinked_in_database", "unlinked_in_quickgo"):
+                    unlinked_proteins.add(matched_pid)
+                elif not raw_prot:
+                    unlinked_proteins.add(matched_pid)
                 else:
-                    # In an annotations table, row presence indicates linked annotations
+                    # In an annotations table without status column, row presence indicates linked annotations
                     linked_proteins.add(matched_pid)
 
     total_p = len(unique_proteins)
@@ -1266,10 +1274,10 @@ def _audit_quickgo_snapshot_coverage(
     for p in unique_proteins:
         if p in linked_proteins:
             cat_linked.add(p)
-        elif p in unlinked_proteins:
-            cat_unlinked.add(p)
         elif p in zero_annot_proteins:
             cat_zero.add(p)
+        elif p in unlinked_proteins:
+            cat_unlinked.add(p)
         else:
             cat_outside.add(p)
 

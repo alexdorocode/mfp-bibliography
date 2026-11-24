@@ -1254,13 +1254,79 @@ def test_quickgo_unassessed_when_no_snapshot_supplied(
     assert "unassessed" in m["notes"]
 
 
+def _prepare_4_protein_synthetic_catalog(cat_dir: Path) -> None:
+    """Extend synthetic_catalog with 2 more proteins so that 4 distinct catalog proteins exist.
+
+    Uses csv.DictWriter with canonical schemas on mfp_proteins.csv and mfp_source_records.csv.
+    Auxiliary tables (identifiers, assertions, coverage) do not require additions because referential
+    integrity requires orphan-freedom (all identifiers/assertions must point to valid proteins),
+    not exhaustive cross-table coverage for every catalog entity.
+    """
+    # Append P99999 to mfp_proteins.csv
+    with (cat_dir / "mfp_proteins.csv").open("a", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "protein_id",
+                "canonical_uniprot_accession",
+                "canonical_name",
+                "canonical_gene",
+                "canonical_organism",
+                "taxonomy_id",
+                "entity_status",
+            ],
+        )
+        writer.writerow({
+            "protein_id": "MFP:U:9999999999999999",
+            "canonical_uniprot_accession": "P99999",
+            "canonical_name": "Prot D",
+            "canonical_gene": "GENED",
+            "canonical_organism": "Homo sapiens",
+            "taxonomy_id": "9606",
+            "entity_status": "resolved",
+        })
+
+    # Append Q54321 (rec_004) and P99999 (rec_005) to mfp_source_records.csv
+    with (cat_dir / "mfp_source_records.csv").open("a", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=["source_record_id", "source_name", "protein_id", "uniprot_id", "organism", "go_raw"],
+        )
+        writer.writerow({
+            "source_record_id": "rec_004",
+            "source_name": "SRC_MULTITASKPROTDB_II",
+            "protein_id": "MFP:U:abcdef0123456789",
+            "uniprot_id": "Q54321",
+            "organism": "Homo sapiens",
+            "go_raw": "GO:0005634",
+        })
+        writer.writerow({
+            "source_record_id": "rec_005",
+            "source_name": "SRC_MOONPROT",
+            "protein_id": "MFP:U:9999999999999999",
+            "uniprot_id": "P99999",
+            "organism": "Homo sapiens",
+            "go_raw": "GO:0005634",
+        })
+
+    sync_synthetic_manifest(cat_dir)
+
+
 def test_quickgo_reconciliation_with_synthetic_snapshot(
     synthetic_catalog: Path,
     synthetic_mandatory_raw: Path,
     tmp_path: Path,
 ) -> None:
-    """Check 8: When QuickGO snapshot is supplied, evaluate all 4 spec categories with exact accounting."""
-    # Synthetic catalog has MFP:P:0001 (P12345), MFP:P:0002 (Q67890), MFP:P:0003 (P99999)
+    """Check 8: When QuickGO snapshot is supplied, evaluate all 4 spec categories with exact counts.
+
+    Tests:
+    - linked_in_quickgo: 1 (P12345, annotations_available)
+    - unlinked_in_quickgo: 1 (Q54321, unlinked_in_database with empty database_protein_id)
+    - zero_annotations: 1 (O00001, empty link identifiers and status zero_annotations_found)
+    - outside_capture_slice: 1 (P99999, omitted from capture snapshot)
+    """
+    _prepare_4_protein_synthetic_catalog(synthetic_catalog)
+
     quickgo_file = tmp_path / "synthetic_quickgo_coverage.csv"
     with quickgo_file.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(
@@ -1270,20 +1336,21 @@ def test_quickgo_reconciliation_with_synthetic_snapshot(
         writer.writeheader()
         writer.writerow({
             "accession": "P12345",
-            "protein_id": "MFP:P:0001",
+            "protein_id": "MFP:U:0123456789abcdef",
             "database_protein_id": "P12345_ECOLI",
             "quickgo_coverage_status": "annotations_available",
         })
         writer.writerow({
-            "accession": "Q67890",
+            "accession": "Q54321",
             "protein_id": "",
             "database_protein_id": "",
             "quickgo_coverage_status": "unlinked_in_database",
         })
+        # Catalog accession with empty link identifiers and explicit zero_annotations_found
         writer.writerow({
-            "accession": "P99999",
-            "protein_id": "MFP:P:0003",
-            "database_protein_id": "P99999_HUMAN",
+            "accession": "O00001",
+            "protein_id": "",
+            "database_protein_id": "",
             "quickgo_coverage_status": "zero_annotations_found",
         })
 
@@ -1301,14 +1368,75 @@ def test_quickgo_reconciliation_with_synthetic_snapshot(
     assert "zero_annotations" in q_metrics
     assert "outside_capture_slice" in q_metrics
 
-    # Check sum of cardinalities equals denominator
+    # Verify structural integrity conformance: the 4-protein catalog introduces 0 incidents
+    assert report.integrity_conformance == "integrity_conforming"
+    assert len(report.quarantine_rows) == 0
+
+    # Verify exact counts per category
+    assert q_metrics["linked_in_quickgo"]["cardinality"] == 1
+    assert q_metrics["linked_in_quickgo"]["percentage"] == 25.0
+    assert q_metrics["linked_in_quickgo"]["denominator"] == 4
+
+    assert q_metrics["unlinked_in_quickgo"]["cardinality"] == 1
+    assert q_metrics["unlinked_in_quickgo"]["percentage"] == 25.0
+    assert q_metrics["unlinked_in_quickgo"]["denominator"] == 4
+
+    # Explicit zero_annotations_found with empty link IDs must be classified as zero_annotations, not unlinked
+    assert q_metrics["zero_annotations"]["cardinality"] == 1
+    assert q_metrics["zero_annotations"]["percentage"] == 25.0
+    assert q_metrics["zero_annotations"]["denominator"] == 4
+
+    assert q_metrics["outside_capture_slice"]["cardinality"] == 1
+    assert q_metrics["outside_capture_slice"]["percentage"] == 25.0
+    assert q_metrics["outside_capture_slice"]["denominator"] == 4
+
+    # Check conservation: sum of cardinalities equals denominator
     den = q_metrics["linked_in_quickgo"]["denominator"]
-    assert den is not None and den > 0
     total_cards = sum(m["cardinality"] for m in q_metrics.values())
-    assert total_cards == den
+    assert total_cards == den == 4
     for m in q_metrics.values():
         assert m["verification_status"] == "verified"
-        assert m["percentage"] is not None
+
+
+def test_quickgo_reconciliation_with_tsv_snapshot_and_commas_in_text(
+    synthetic_catalog: Path,
+    synthetic_mandatory_raw: Path,
+    tmp_path: Path,
+) -> None:
+    """Check 8: When QuickGO snapshot is a TSV with commas in text fields, detect delimiter and evaluate exact counts."""
+    _prepare_4_protein_synthetic_catalog(synthetic_catalog)
+
+    quickgo_tsv = tmp_path / "synthetic_quickgo_coverage.tsv"
+    tsv_content = (
+        "accession\tdatabase_protein_id\tquickgo_coverage_status\tnotes\n"
+        "P12345\tP12345_ECOLI\tannotations_available\tEvidence from PMID:12345, verified by curator, high quality\n"
+        "Q54321\t\tunlinked_in_database\tUnlinked accession, needs manual review, pending resolution\n"
+        "O00001\t\tzero_annotations_found\tZero annotations found in QuickGO, checked on 2026-11-24, confirmed\n"
+    )
+    quickgo_tsv.write_text(tsv_content, encoding="utf-8")
+
+    report = audit_three_source_inventory(
+        candidate_release_dir=synthetic_catalog,
+        raw_data_dir=synthetic_mandatory_raw,
+        allow_missing_raw=True,
+        quickgo_pilot_file=quickgo_tsv,
+    )
+    q_metrics = {
+        r["metric_name"]: r for r in report.summary_rows if r["metric_category"] == "quickgo_coverage"
+    }
+
+    # Verify structural integrity conformance: 0 quarantine incidents
+    assert report.integrity_conformance == "integrity_conforming"
+    assert len(report.quarantine_rows) == 0
+
+    # Verify exact counts despite commas in text fields
+    assert q_metrics["linked_in_quickgo"]["cardinality"] == 1
+    assert q_metrics["unlinked_in_quickgo"]["cardinality"] == 1
+    assert q_metrics["zero_annotations"]["cardinality"] == 1
+    assert q_metrics["outside_capture_slice"]["cardinality"] == 1
+    assert sum(m["cardinality"] for m in q_metrics.values()) == 4
+    for m in q_metrics.values():
+        assert m["verification_status"] == "verified"
 
 
 def test_state_triad_integrity_propagation_on_metric_or_quarantine_violation(

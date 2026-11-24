@@ -4,9 +4,9 @@
 - **Feature Directory**: `specs/three-source-inventory-audit/`
 - **Target Repository**: `mfp-bibliography` (`feature/functional-normalization`)
 - **Authority Level**: Level 5 (Increment Task Inventory; Scoped Write Boundaries)
-- **Status**: **Gate 1 Completed (30/30 Tier A Synthetic Tests Pass; Schemas Validated); Gate 2 Step A (Technical Review) Completed; Gate 2 Step B (Commit) Pending Human Authorization; Gates 3–4 Strictly Deferred**
+- **Status**: **Gate 1 Completed (31/31 Tier A Synthetic Tests Pass; Schemas Validated); Gate 2 Step A (Technical Review) Completed; Gate 2 Step B (Commit) Pending Human Authorization; Gates 3–4 Strictly Deferred**
 - **Baseline Git HEAD**: `f9d9fba58a5a03a949c346a5956b8795b312b24d` (Gate 0 historical baseline)
-- **Current Git HEAD**: `c8aa1cce80161f012fb80bc98f9e56d1d075ec80` (`feature/functional-normalization`)
+- **Current Git HEAD**: `b9a657e90140b166c00320bfe9c0b92514adb1a3` (`feature/functional-normalization`)
 - **Specification Reference**: [`specs/three-source-inventory-audit/spec.md`](spec.md)
 - **Plan Reference**: [`specs/three-source-inventory-audit/plan.md`](plan.md)
 - **Roadmap Reference**: [`docs/roadmap/pilot-to-three-source-validation-roadmap.md`](../../docs/roadmap/pilot-to-three-source-validation-roadmap.md) (Phase B, `TASK-EXT-04` through `TASK-EXT-07`)
@@ -29,7 +29,7 @@ Every task declared below is bound to an explicit write boundary and governed by
 │ • TASK-AUD-01: Author Audit Schemas & Output Contracts                     [COMPLETED] │
 │ • TASK-AUD-02: Implement Core Audit Calculation Engine                     [COMPLETED] │
 │ • TASK-AUD-03: Implement CLI Audit Runner with Read-Only Guards            [COMPLETED] │
-│ • TASK-AUD-04: Author Tier A Synthetic Unit Test Suite (30/30 Pass)        [COMPLETED] │
+│ • TASK-AUD-04: Author Tier A Synthetic Unit Test Suite (31/31 Pass)        [COMPLETED] │
 │                                                                                        │
 │ GATE 2: CODE REVIEW & TECHNICAL COMMIT (STEP A REVIEW DONE; STEP B COMMIT PENDING)     │
 │ • TASK-AUD-05: Technical Code Review & Pre-Commit Verification            [STEP A OK]  │
@@ -129,12 +129,12 @@ Every task declared below is bound to an explicit write boundary and governed by
   * Handling of internal multiplicity (asserting that records are never dropped or collapsed).
   * Categorization of missingness (empty field vs observed absence vs missing dependency).
   * Degradation test: clean run and `partial_verification_raw_missing` flag when MoonProt raw artifact is absent, while asserting that MultitaskProtDB-II and PlantMP raw absence unconditionally raises `AuditOperationalError` with or without flag.
-  * Check 8 QuickGO reconciliation: emits unassessed with descriptive note when no snapshot file is supplied, and correctly computes the 4-category mutually exclusive distribution (`linked_in_quickgo`, `unlinked_in_quickgo`, `zero_annotations`, `outside_capture_slice`) with exact accounting conservation when a synthetic snapshot is supplied.
+  * Check 8 QuickGO reconciliation: emits unassessed with descriptive note when no snapshot file is supplied, and correctly computes the 4-category mutually exclusive distribution (`linked_in_quickgo`, `unlinked_in_quickgo`, `zero_annotations`, `outside_capture_slice`) with exact accounting conservation when a synthetic snapshot is supplied; includes exact per-category count assertions, explicit handling of catalog accessions with empty link identifiers and status `zero_annotations_found` (classified as `zero_annotations`, not unlinked), and TSV snapshot parsing with commas inside quoted text fields.
   * State Triad integrity propagation: verifies that any structural integrity violation detected in metrics or incidents strictly forces global `integrity_conformance` to `non_conforming_integrity_violation`.
   * Quarantine census non-disjoint subsets: verifies that `affected_keys_structural_integrity` and `affected_keys_curatorial_or_multiplicity` have denominator `n_distinct_keys` and descriptive notes explaining non-disjoint overlap and union.
 - **Stop Criteria**: Stop if any synthetic unit test fails.
 - **Responsible Role**: Quality Assurance Engineer.
-- **Status**: **Completed** (30/30 Tier A synthetic unit tests passing in pytest suite; 100% offline).
+- **Status**: **Completed** (31/31 Tier A synthetic unit tests passing in pytest suite; 100% offline).
 
 ---
 
@@ -143,7 +143,7 @@ Every task declared below is bound to an explicit write boundary and governed by
 #### `TASK-AUD-05`: Technical Code Review & Pre-Commit Verification
 - **Roadmap Link**: Prerequisite for Phase B execution.
 - **Preconditions**:
-  * 100% of Tier A synthetic tests pass (30/30 passing).
+  * 100% of Tier A synthetic tests pass (31/31 passing).
   * Full existing test suite regression passes offline.
   * Git index clean of unrelated foreign modifications (`0` staged files).
   * Untracked files and working tree edits preserved intact (clean index, not clean tree).
