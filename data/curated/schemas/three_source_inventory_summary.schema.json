@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alexdorocode/mfp-bibliography/blob/main/data/curated/schemas/three_source_inventory_summary.schema.json",
+  "title": "Three-Source Catalog Inventory Summary",
+  "description": "Validation schema for three-source inventory audit summary metrics table under candidate release v0.3.0 and Phase B validation (spec: SPEC-THREE-SOURCE-INVENTORY-AUDIT-001).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metric_category",
+    "source_name",
+    "metric_name",
+    "cardinality",
+    "denominator",
+    "percentage",
+    "verification_status",
+    "notes"
+  ],
+  "properties": {
+    "metric_category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "High-level category of the reported metric (e.g. census, venn_partition, referential_integrity, multiplicity, identity_syntax, attribute_availability, ontological_conformance, missingness_typology, quickgo_coverage)."
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source database identifier or aggregate scope (e.g. SRC_MOONPROT, SRC_MULTITASKPROTDB_II, SRC_PLANTMP, ALL_THREE_SOURCES, or specific set combination)."
+    },
+    "metric_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Specific name of the quantitative metric being measured."
+    },
+    "cardinality": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Non-negative integer count of items meeting the metric criteria."
+    },
+    "denominator": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Non-negative integer denominator against which the percentage is calculated, or null if not applicable."
+    },
+    "percentage": {
+      "type": ["number", "null"],
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Percentage value (0.0 to 100.0) calculated as (cardinality / denominator) * 100, or null if denominator is null/zero."
+    },
+    "verification_status": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Status code reflecting evaluation outcome (e.g. verified, unassessed, partial_verification_raw_missing, integrity_conforming, non_conforming_integrity_violation)."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Informational annotations, curatorial caveats, or cross-references."
+    }
+  }
+}

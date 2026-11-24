@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alexdorocode/mfp-bibliography/blob/main/data/curated/schemas/three_source_quarantine_register.schema.json",
+  "title": "Three-Source Quarantine Register",
+  "description": "Validation schema for three-source inventory audit quarantine register table under candidate release v0.3.0 and Phase B validation (spec: SPEC-THREE-SOURCE-INVENTORY-AUDIT-001). Granularity: one row per incident event. Compound primary key: (source_name, source_record_id, row_locator, primary_reason_code).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_record_id",
+    "source_name",
+    "row_locator",
+    "protein_id",
+    "uniprot_id",
+    "quarantine_category",
+    "primary_reason_code",
+    "evidence_detail",
+    "curatorial_action_required"
+  ],
+  "properties": {
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source-local record identifier linking to candidate release mfp_source_records.csv."
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source database identifier (e.g. SRC_MOONPROT, SRC_MULTITASKPROTDB_II, SRC_PLANTMP)."
+    },
+    "row_locator": {
+      "type": "string",
+      "pattern": "^.+#record:[1-9][0-9]*$",
+      "description": "Stable locator relative to repository root with 1-based parsed CSV data record index, strictly excluding header (e.g. releases/mfp-catalog-candidate-v0.3.0/mfp_source_records.csv#record:142)."
+    },
+    "protein_id": {
+      "type": ["string", "null"],
+      "pattern": "^MFP:(U:[0-9a-f]{16}|F:[A-Za-z0-9_]+:[0-9a-f]{16})$",
+      "description": "Canonical protein entity identifier under scheme MFPB_PROTEIN_ID_V1, or null if unresolvable."
+    },
+    "uniprot_id": {
+      "type": ["string", "null"],
+      "description": "UniProtKB accession string associated with record, or null if unassigned."
+    },
+    "quarantine_category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "High-level diagnostic category of the quarantine finding (e.g. structural_integrity, accession_syntax, biological_identity, attribute_completeness, ontological_conformance, missingness_typology, multiplicity_unclassified, quickgo_coverage)."
+    },
+    "primary_reason_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Machine-readable reason code classifying the specific anomaly, defect, or curatorial observation."
+    },
+    "evidence_detail": {
+      "type": "string",
+      "description": "Explanatory diagnostic details, verbatim failing values, or deterministically aggregated findings for duplicate reason codes on the same occurrence."
+    },
+    "curatorial_action_required": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recommended curatorial or developer action required to resolve or adjudicate the finding."
+    }
+  }
+}

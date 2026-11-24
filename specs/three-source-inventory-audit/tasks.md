@@ -4,8 +4,9 @@
 - **Feature Directory**: `specs/three-source-inventory-audit/`
 - **Target Repository**: `mfp-bibliography` (`feature/functional-normalization`)
 - **Authority Level**: Level 5 (Increment Task Inventory; Scoped Write Boundaries)
-- **Status**: **Gate 0 Completed; Gates 1–4 Strictly Deferred Pending Authorization**
-- **Baseline Git HEAD**: `f9d9fba58a5a03a949c346a5956b8795b312b24d`
+- **Status**: **Gate 1 Completed (30/30 Tier A Synthetic Tests Pass; Schemas Validated); Gate 2 Step A (Technical Review) Completed; Gate 2 Step B (Commit) Pending Human Authorization; Gates 3–4 Strictly Deferred**
+- **Baseline Git HEAD**: `f9d9fba58a5a03a949c346a5956b8795b312b24d` (Gate 0 historical baseline)
+- **Current Git HEAD**: `c8aa1cce80161f012fb80bc98f9e56d1d075ec80` (`feature/functional-normalization`)
 - **Specification Reference**: [`specs/three-source-inventory-audit/spec.md`](spec.md)
 - **Plan Reference**: [`specs/three-source-inventory-audit/plan.md`](plan.md)
 - **Roadmap Reference**: [`docs/roadmap/pilot-to-three-source-validation-roadmap.md`](../../docs/roadmap/pilot-to-three-source-validation-roadmap.md) (Phase B, `TASK-EXT-04` through `TASK-EXT-07`)
@@ -24,14 +25,14 @@ Every task declared below is bound to an explicit write boundary and governed by
 │ GATE 0: DOCUMENTATION CONTRACT & PLANNING (CURRENT INCREMENT)                          │
 │ • spec.md, plan.md, tasks.md, verification.md                              [COMPLETED] │
 │                                                                                        │
-│ GATE 1: IMPLEMENTATION, SCHEMAS & SYNTHETIC TESTS (DEFERRED PENDING AUTH)              │
-│ • TASK-AUD-01: Author Audit Schemas & Output Contracts                     [DEFERRED]  │
-│ • TASK-AUD-02: Implement Core Audit Calculation Engine                     [DEFERRED]  │
-│ • TASK-AUD-03: Implement CLI Audit Runner with Read-Only Guards            [DEFERRED]  │
-│ • TASK-AUD-04: Author Tier A Synthetic Unit Test Suite (Mocks Only)        [DEFERRED]  │
+│ GATE 1: IMPLEMENTATION, SCHEMAS & SYNTHETIC TESTS (COMPLETED IN GATE 1)                │
+│ • TASK-AUD-01: Author Audit Schemas & Output Contracts                     [COMPLETED] │
+│ • TASK-AUD-02: Implement Core Audit Calculation Engine                     [COMPLETED] │
+│ • TASK-AUD-03: Implement CLI Audit Runner with Read-Only Guards            [COMPLETED] │
+│ • TASK-AUD-04: Author Tier A Synthetic Unit Test Suite (30/30 Pass)        [COMPLETED] │
 │                                                                                        │
-│ GATE 2: CODE REVIEW & TECHNICAL COMMIT (DEFERRED PENDING AUTH)                         │
-│ • TASK-AUD-05: Technical Code Review & Pre-Commit Verification             [DEFERRED]  │
+│ GATE 2: CODE REVIEW & TECHNICAL COMMIT (STEP A REVIEW DONE; STEP B COMMIT PENDING)     │
+│ • TASK-AUD-05: Technical Code Review & Pre-Commit Verification            [STEP A OK]  │
 │                                                                                        │
 │ GATE 3: OFFLINE AUDIT EXECUTION (DEFERRED PENDING AUTH)                                │
 │ • TASK-AUD-06: Execute Read-Only Audit on Candidate v0.3.0 Release         [DEFERRED]  │
@@ -73,7 +74,7 @@ Every task declared below is bound to an explicit write boundary and governed by
 - **Deliverables**: Draft 2020-12 JSON schemas defining structure, required columns, and types for summary and quarantine tables (quarantine schema specifying one row per incident event, compound primary key `(source_name, source_record_id, row_locator, primary_reason_code)` with `row_locator` field for key collision tracking, and deterministic detail aggregation).
 - **Stop Criteria**: Stop if schema validation fails against Draft 2020-12 meta-schema.
 - **Responsible Role**: Data Quality Specialist.
-- **Status**: **Deferred** (requires Gate 1 authorization).
+- **Status**: **Completed** (schemas authored and validated against Draft 2020-12 meta-schema).
 
 #### `TASK-AUD-02`: Implement Core Audit Calculation Engine
 - **Roadmap Link**: Corresponds to `TASK-EXT-05` and `TASK-EXT-07`.
@@ -96,7 +97,7 @@ Every task declared below is bound to an explicit write boundary and governed by
   * Independent status dimensions: execution status (operational halt vs success), verification coverage, and integrity conformance. An operational failure preventing integrity evaluation can never emit `integrity_conforming`.
 - **Stop Criteria**: Stop if implementation attempts to write to disk or import external network libraries.
 - **Responsible Role**: Senior Software Engineer.
-- **Status**: **Deferred** (requires Gate 1 authorization).
+- **Status**: **Completed** (calculation engine implemented in `three_source_auditor.py`; tested offline).
 
 #### `TASK-AUD-03`: Implement CLI Audit Runner with Read-Only Guards
 - **Roadmap Link**: Subtask of `TASK-EXT-05`.
@@ -110,7 +111,7 @@ Every task declared below is bound to an explicit write boundary and governed by
   * Run manifest generation recording **ONLY** Gate 3 tabular outputs, with independent reporting of execution status, verification coverage, and integrity conformance.
 - **Stop Criteria**: Stop if runner fails to enforce read-only execution on input datasets.
 - **Responsible Role**: Pipeline & Software Architect.
-- **Status**: **Deferred** (requires Gate 1 authorization).
+- **Status**: **Completed** (CLI runner implemented with destination non-existence check, atomic staging, schema pre-validation, and Gate 3 manifest generation).
 
 #### `TASK-AUD-04`: Author Tier A Synthetic Unit Test Suite (Mocks Only)
 - **Roadmap Link**: Subtask of `TASK-EXT-05`.
@@ -127,32 +128,38 @@ Every task declared below is bound to an explicit write boundary and governed by
   * Conformance decoupling: verifies that internal multiplicity and partial verification do not mark the run non-conforming, while structural integrity invariant violations do.
   * Handling of internal multiplicity (asserting that records are never dropped or collapsed).
   * Categorization of missingness (empty field vs observed absence vs missing dependency).
-  * Degradation test: clean run and `partial_verification_raw_missing` flag when MoonProt raw HTML directory is absent.
+  * Degradation test: clean run and `partial_verification_raw_missing` flag when MoonProt raw artifact is absent, while asserting that MultitaskProtDB-II and PlantMP raw absence unconditionally raises `AuditOperationalError` with or without flag.
+  * Check 8 QuickGO reconciliation: emits unassessed with descriptive note when no snapshot file is supplied, and correctly computes the 4-category mutually exclusive distribution (`linked_in_quickgo`, `unlinked_in_quickgo`, `zero_annotations`, `outside_capture_slice`) with exact accounting conservation when a synthetic snapshot is supplied.
+  * State Triad integrity propagation: verifies that any structural integrity violation detected in metrics or incidents strictly forces global `integrity_conformance` to `non_conforming_integrity_violation`.
+  * Quarantine census non-disjoint subsets: verifies that `affected_keys_structural_integrity` and `affected_keys_curatorial_or_multiplicity` have denominator `n_distinct_keys` and descriptive notes explaining non-disjoint overlap and union.
 - **Stop Criteria**: Stop if any synthetic unit test fails.
 - **Responsible Role**: Quality Assurance Engineer.
-- **Status**: **Deferred** (requires Gate 1 authorization).
+- **Status**: **Completed** (30/30 Tier A synthetic unit tests passing in pytest suite; 100% offline).
 
 ---
 
-### Gate 2: Code Review & Technical Commit (Deferred)
+### Gate 2: Code Review & Technical Commit (Step A Completed; Step B Pending)
 
 #### `TASK-AUD-05`: Technical Code Review & Pre-Commit Verification
 - **Roadmap Link**: Prerequisite for Phase B execution.
 - **Preconditions**:
-  * 100% of Tier A synthetic tests pass.
-  * Full existing test suite regression passes.
+  * 100% of Tier A synthetic tests pass (30/30 passing).
+  * Full existing test suite regression passes offline.
   * Git index clean of unrelated foreign modifications (`0` staged files).
   * Untracked files and working tree edits preserved intact (clean index, not clean tree).
 - **Write Boundaries**: None (Git commit operation only, upon explicit human sign-off).
-- **Deliverables**: Isolated Git commit landing:
+- **Deliverables**: Isolated Git commit landing all 8 package files:
+  * `.gitignore`
+  * `data/curated/schemas/three_source_inventory_summary.schema.json`
+  * `data/curated/schemas/three_source_quarantine_register.schema.json`
   * `src/mfp_bibliography/three_source_auditor.py`
   * `scripts/audit_three_source_inventory.py`
   * `tests/test_three_source_inventory_audit.py`
-  * `data/curated/schemas/three_source_inventory_summary.schema.json`
-  * `data/curated/schemas/three_source_quarantine_register.schema.json`
+  * `specs/three-source-inventory-audit/tasks.md`
+  * `specs/three-source-inventory-audit/verification.md`
 - **Stop Criteria**: Stop if git index contains foreign modifications or schemas are missing from staged deliverables.
 - **Responsible Role**: Lead Maintainer / Software Architect.
-- **Status**: **Deferred** (requires Gate 2 authorization).
+- **Status**: **Step A Completed; Step B Pending Authorization** (Step A technical review and offline verifications complete; Step B staging and commit pending explicit human authorization).
 
 ---
 
@@ -169,7 +176,7 @@ Every task declared below is bound to an explicit write boundary and governed by
   * `data/curated/audit/three_source_inventory_summary.csv`
   * `data/curated/audit/three_source_quarantine_register.csv`
   * `data/curated/audit/manifest.json`
-- **Deliverables**: Published summary table, itemized quarantine register (one row per incident event), and execution manifest recording ONLY these tabular outputs.
+- **Deliverables**: Published summary table, itemized quarantine register (one row per incident event), and execution manifest recording ONLY these tabular outputs. Canonical Gate 3 execution uses `--format csv` to produce the required CSV tables and manifest without optional JSON table exports. (The default of the CLI script remains `--format both`).
 - **Stop Criteria & Conformance Rules**:
   * Operational halt (`execution_failure`): stops execution immediately on errors preventing reading, parsing, or publishing (e.g. missing files, bad CSV syntax, target directory exists). An operational failure preventing evaluation cannot produce `integrity_conforming`.
   * Evaluable integrity violations: if $N_{\text{loaded\_rows}} \neq N_{\text{accounted\_rows}}$, key collisions, or broken scoped foreign keys occur, complete execution, produce valid diagnostic tables, and flag integrity conformance as `non_conforming_integrity_violation`. Multiplicity, unclassified multiplicity, and curatorial incidents are recorded without implying structural non-conformance.

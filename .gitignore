@@ -8,6 +8,7 @@ __pycache__/
 data/*
 !data/curated/
 data/curated/*
+!data/curated/schemas/
 !data/curated/README.md
 !data/curated/*.schema.json
 /analysis/
