@@ -17,9 +17,10 @@ To ensure compliance with repository governance, agents must distinguish:
    - Deterministic entity identity resolution mapping canonical UniProtKB accessions to `MFPB_PROTEIN_ID_V1` identifiers ([ADR-005](docs/decisions/ADR-005-deterministic-protein-ids.md)). Hash identifiers are one-way deterministic digests, not cryptographically or mathematically reversible.
    - Five-source catalog candidate packaging and offline cryptographic verification under [ADR-006](docs/decisions/ADR-006-coverage-only-moonprot-status-rows.md) and candidate release `v0.3.0`.
    - Milestone exclusion: External bibliographic relations and GO enrichment are formally descoped from the catalog baseline per [ADR-007](docs/decisions/ADR-007-v1-scope-descope-bibliographic-relations.md).
+   - Bounded three-source normalized functional catalog (`MFP_ThreeSourceNormalized`) covering all 1,508 frozen records of MoonProt, MultitaskProtDB-II, and PlantMP under [ADR-009](docs/decisions/ADR-009-three-source-normalized-catalog.md).
 3. **Currently Authorized Tasks**:
-   - Specification authoring, contract definition, and documentation preparation only.
-   - Implementation code, automated schema writes, pipeline execution, and scientific analysis are **NOT authorized** without explicit human sign-off on a scoped increment.
+   - Specification authoring, contract definition, and documentation preparation.
+   - Scoped implementation, offline verification, and isolated offline build (`data/processed/three_source_normalized/`) for tasks `T02–T04` of [`specs/three-source-normalized-catalog/`](specs/three-source-normalized-catalog/tasks.md) under [ADR-009](docs/decisions/ADR-009-three-source-normalized-catalog.md). Other implementation code, automated schema writes, pipeline execution, and scientific analysis remain **NOT authorized** without explicit human sign-off on a scoped increment.
 
 ### 1.2 Explicit Non-Goals (Out of Scope)
 - Machine learning model training, feature engineering, classification benchmarks, or embedding generation (reserved for downstream repositories per [ADR-001](docs/decisions/ADR-001-repository-scope.md)).
