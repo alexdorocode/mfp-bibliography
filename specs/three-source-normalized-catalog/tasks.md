@@ -1,6 +1,6 @@
 # Tasks: Three-Source Normalized Functional Catalog (MVP)
 
-- **Status**: T01–T04 Complete; T05 Pending Human Review & Sign-off
+- **Status**: Accepted — T01–T05 Complete (2026-11-26)
 
 ## Task Checklist
 
@@ -23,6 +23,7 @@
   - **Checks**: JSON Schema validation, 1,508 denominator accounting, 62 quarantine reconciliation, population-wide completeness check, stratified fidelity sample, and `PYTHONHASHSEED=0` vs `42` byte-reproducibility.
   - **Depends On**: T03.
 
-- [ ] **T05 — Human Review & Sign-off**
+- [x] **T05 — Human Review & Sign-off**
   - **Owner**: Human Scientific Lead
   - **Depends On**: T04.
+  - **Acceptance Note**: Human review and formal acceptance by the scientific lead, 2026-11-26.

@@ -1,6 +1,6 @@
 # Verification Record: Three-Source Normalized Functional Catalog (MVP)
 
-- **Status**: VERIFIED (T01–T04 Executed Offline; Pending Human Sign-off T05)
+- **Status**: ACCEPTED (T01–T05 Complete; Formal Human Sign-off 2026-11-26)
 - **Governing Spec**: [spec.md](spec.md)
 - **Output Directory**: `data/processed/three_source_normalized/`
 
@@ -38,3 +38,22 @@
     - `releases/mfp-catalog-candidate-v0.3.0`: `fca81533433e62c8da5c8cd17101e02a455e68b11a4d33b9f00dd71b186dfa5e`
     - `data/curated/audit`: `183334ebb5e4cf1c62c090a88e0195023d0fc7a1fc7b80730c957f1fa017c0bf`
     - `data/interim/pilot`: `c56652ebe1b08908c54c84f912e789899f907a9a6631aa156a2fa2e66a3fdfd9`
+
+## Reproduction Anchor & Cryptographic Checksums (2026-11-26)
+
+Because `data/processed/three_source_normalized/` is ignored by Git (`.gitignore:8`), the exact accepted build is anchored below for deterministic offline reproduction and verification:
+
+- **Acceptance Date**: `2026-11-26`
+- **`manifest.json` SHA-256**: `58de798dae24dd447272b888315fba3e84ec5942b20b613fdc70a7757d50f634`
+- **Exact Reproduction Command**:
+  ```bash
+  PYTHONPATH=src PYTHONHASHSEED=0 python3 scripts/build_three_source_normalized_catalog.py --output-dir data/processed/three_source_normalized
+  ```
+- **Exact `checksums.sha256` Contents**:
+  ```text
+  58de798dae24dd447272b888315fba3e84ec5942b20b613fdc70a7757d50f634  manifest.json
+  b49fd8cd8813c4f6b4920f0d5a2812226c15d25d8660efb82102e2d614fa3cd5  three_source_claims.csv
+  a35da8836cc2fbad87ebaa5ec3776c4e10dff30a3b3e3d9ef6d956378e1a4344  three_source_coverage.csv
+  d3ef3cbd9af216b67ae4c58b43c5178cdf6dbd9fecf1f4d698cb436560c4bad8  three_source_f1_f2_view.csv
+  7628cc7a739cb9ceb084442fe9fb2f6e3926d4b818f7097413f1aa6658adf537  three_source_go_annotations.csv
+  ```
