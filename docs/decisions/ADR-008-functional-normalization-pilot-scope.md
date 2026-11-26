@@ -1,6 +1,6 @@
 # ADR-008: Bounded Scope Extension for a Functional-Normalization Pilot
 
-- **Status**: Proposed
+- **Status**: Superseded by [ADR-009](ADR-009-three-source-normalized-catalog.md) (2026-11-26; 20-record pilot results in `specs/functional-normalization-pilot/` and `data/interim/pilot/` remain valid)
 - **Date**: 2026-11-06
 - **Deciders**: Repository Maintainers, Scientific Lead, Data Architect
 
