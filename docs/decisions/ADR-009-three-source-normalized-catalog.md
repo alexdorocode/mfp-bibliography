@@ -63,3 +63,7 @@ We propose a bounded, offline-reproducible **Three-Source Normalized Functional 
 3. Stratified manual/scripted fidelity audit passed against raw HTML/CSV files.
 4. Byte-identical reproduction across `PYTHONHASHSEED=0` and `42`.
 5. All three human decisions resolved: official name `MFP_ThreeSourceNormalized`, quarantine claim extraction with `protein_id = null` and `quarantine_status = pending_quarantine_review`, and `ADR-008` marked `Superseded` upon accepting `ADR-009`.
+
+## Follow-up / Implementation Status
+
+- **2026-11-26**: `MFP_ThreeSourceNormalized` MVP (`T01–T05`) was executed offline across all 1,508 records, verified (`V01–V05` and additional read-only verification checks `1–5` all passed), and formally accepted (`manifest.json` SHA-256: `58de798dae24dd447272b888315fba3e84ec5942b20b613fdc70a7757d50f634`).
