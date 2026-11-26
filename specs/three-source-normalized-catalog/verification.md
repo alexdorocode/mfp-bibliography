@@ -1,6 +1,7 @@
 # Verification Record: Three-Source Normalized Functional Catalog (MVP)
 
-- **Status**: ACCEPTED (T01–T05 Complete; Formal Human Sign-off 2026-11-26)
+- **Status**: ACCEPTED (T01–T05 Complete; Accepted by Àlex Dominguez i Rodriguez, scientific lead, recorded on his instruction by the repository agent on 2026-11-26.)
+- **Acceptance Scope**: Acceptance covers T01-T05 of the MFP_ThreeSourceNormalized MVP only. It does not imply biological validation of the claims, Gold status, approval of any downstream use, or advisor approval.
 - **Governing Spec**: [spec.md](spec.md)
 - **Output Directory**: `data/processed/three_source_normalized/`
 

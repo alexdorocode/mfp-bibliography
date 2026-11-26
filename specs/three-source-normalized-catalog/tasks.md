@@ -1,6 +1,6 @@
 # Tasks: Three-Source Normalized Functional Catalog (MVP)
 
-- **Status**: Accepted — T01–T05 Complete (2026-11-26)
+- **Status**: Accepted — T01–T05 Complete (Accepted by Àlex Dominguez i Rodriguez, scientific lead, recorded on his instruction by the repository agent on 2026-11-26.)
 
 ## Task Checklist
 
@@ -26,4 +26,4 @@
 - [x] **T05 — Human Review & Sign-off**
   - **Owner**: Human Scientific Lead
   - **Depends On**: T04.
-  - **Acceptance Note**: Human review and formal acceptance by the scientific lead, 2026-11-26.
+  - **Acceptance Note**: Accepted by Àlex Dominguez i Rodriguez, scientific lead, recorded on his instruction by the repository agent on 2026-11-26. Acceptance covers T01-T05 of the MFP_ThreeSourceNormalized MVP only. It does not imply biological validation of the claims, Gold status, approval of any downstream use, or advisor approval.
