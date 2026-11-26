@@ -195,6 +195,7 @@ def extract_claims_from_moonprot_record(
     return_annotations: bool = True,
     raw_content: str | None = None,
     extraction_failure_reason: str | None = None,
+    allow_quarantine_extraction: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]] | tuple[list[dict[str, Any]], dict[str, Any]]:
     """Extract functional claims, coverage, and structured source GO annotations from a MoonProtRecord.
 
@@ -257,7 +258,7 @@ def extract_claims_from_moonprot_record(
         resolved_protein_id = None
 
     # Handle unresolvable identity
-    if resolved_protein_id is None:
+    if resolved_protein_id is None and not allow_quarantine_extraction:
         coverage = {
             "source_record_id": srid,
             "protein_id": None,
@@ -355,7 +356,14 @@ def extract_claims_from_moonprot_record(
 
     # 3. Denominator coverage accounting
     claims_count = len(claims)
-    if claims_count > 0:
+    if resolved_protein_id is None:
+        coverage_status = "unresolved_identity"
+        cov_notes_parts: list[str] = [unresolved_reason or "Unresolved MoonProt identity"]
+        cov_notes_parts.append(f"{claims_count} quarantine claims extracted with protein_id=null")
+        if annotations:
+            cov_notes_parts.append(f"{len(annotations)} protein-level GO annotations preserved with claim_id=null")
+        cov_notes = "; ".join(cov_notes_parts)
+    elif claims_count > 0:
         coverage_status = "claims_extracted"
         cov_notes: str | None = None
         if annotations:

@@ -264,6 +264,7 @@ def extract_claims_from_plantmp_row(
     allow_unanchored: bool = False,
     raw_file_path: str = DEFAULT_RAW_FILE_PATH,
     return_annotations: bool = False,
+    allow_quarantine_extraction: bool = False,
 ) -> (
     tuple[list[dict[str, Any]], dict[str, Any]]
     | tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]
@@ -345,8 +346,8 @@ def extract_claims_from_plantmp_row(
     annotations: list[dict[str, Any]] = []
     unextracted_notes: list[str] = []
 
-    # If identity is unresolved, cannot emit valid claims tied to catalog
-    if resolved_protein_id is None:
+    # If identity is unresolved, cannot emit valid claims tied to catalog unless quarantine extraction is enabled
+    if resolved_protein_id is None and not allow_quarantine_extraction:
         cov_notes: list[str] = []
         if unresolved_reason:
             cov_notes.append(unresolved_reason)
@@ -443,10 +444,15 @@ def extract_claims_from_plantmp_row(
             )
 
     # Denominator Coverage record
-    coverage_status = (
-        "claims_extracted" if claims else "no_discrete_functional_statements"
-    )
+    if resolved_protein_id is None:
+        coverage_status = "unresolved_identity"
+    else:
+        coverage_status = (
+            "claims_extracted" if claims else "no_discrete_functional_statements"
+        )
     all_cov_notes: list[str] = []
+    if unresolved_reason:
+        all_cov_notes.append(unresolved_reason)
     if status_note:
         all_cov_notes.append(status_note)
     if ref_note:

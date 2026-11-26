@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alexdorocode/mfp-bibliography/blob/main/data/curated/three_source_f1_f2_view.schema.json",
+  "title": "MFP Three-Source Normalized F1/F2 Inspection View",
+  "description": "Derived, non-lossy F1/F2 inspection view for MFP_ThreeSourceNormalized. One row per (protein_id, source_id, source_record_id) with mandatory role_semantics and explicit additional-function flags.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protein_id",
+    "source_id",
+    "source_record_id",
+    "f1_text",
+    "f2_text",
+    "has_additional_functions",
+    "extra_functions_count",
+    "total_claims_count",
+    "role_semantics",
+    "source_certainty_raw",
+    "linked_reference_ids",
+    "record_reference_ids",
+    "quarantine_status",
+    "raw_file_path",
+    "raw_row_or_url"
+  ],
+  "properties": {
+    "protein_id": {
+      "type": ["string", "null"],
+      "pattern": "^MFP:(U:[0-9a-f]{16}|F:[A-Za-z0-9_]+:[0-9a-f]{16})$",
+      "description": "Entity identifier under MFPB_PROTEIN_ID_V1, or null for syntax-quarantined records."
+    },
+    "source_id": {
+      "type": "string",
+      "enum": [
+        "SRC_MOONPROT",
+        "SRC_MULTITASKPROTDB_II",
+        "SRC_PLANTMP"
+      ],
+      "description": "Canonical source identifier within the three-source perimeter."
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source-local record identifier."
+    },
+    "f1_text": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "First display-order function (MoonProt) or canonical function statement(s) (Multitask/PlantMP), or null."
+    },
+    "f2_text": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Second display-order function (MoonProt) or moonlighting function statement(s) (Multitask/PlantMP), or null."
+    },
+    "has_additional_functions": {
+      "type": "boolean",
+      "description": "True when extra_functions_count > 0 (e.g. MoonProt records with K > 2)."
+    },
+    "extra_functions_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of additional extracted claims beyond F1/F2 (max(0, K - 2) for MoonProt, 0 for Multitask/PlantMP)."
+    },
+    "total_claims_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total discrete claims extracted for this source_record_id."
+    },
+    "role_semantics": {
+      "type": "string",
+      "enum": [
+        "entry_display_order_not_canonical_vs_moonlighting",
+        "source_declared_canonical_and_moonlighting",
+        "source_declared_canonical_and_moonlighting_bp_mf_grouped"
+      ],
+      "description": "Mandatory non-null explanation of how F1 and F2 map to source-native semantics."
+    },
+    "source_certainty_raw": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Source-native certainty tier (e.g. PlantMP confirmed/likely/predicted), or null."
+    },
+    "linked_reference_ids": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Claim-linked references (MoonProt function-level PMIDs), or null."
+    },
+    "record_reference_ids": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Record-level references (Multitask/PlantMP), or null."
+    },
+    "quarantine_status": {
+      "type": ["string", "null"],
+      "enum": [
+        "pending_quarantine_review",
+        null
+      ],
+      "description": "Quarantine review status for syntax-quarantined records, or null for eligible records."
+    },
+    "raw_file_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative repository path to the immutable raw artifact."
+    },
+    "raw_row_or_url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Locator within the raw artifact."
+    }
+  }
+}
