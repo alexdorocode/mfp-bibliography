@@ -3,7 +3,7 @@
 - **Date**: 2026-11-26
 - **Target Output Directory**: `data/processed/three_source_normalized/`
 - **Governing Specification**: [`specs/three-source-normalized-catalog/spec.md`](../../specs/three-source-normalized-catalog/spec.md)
-- **Status**: All 5 additional read-only checks executed; **T05 remains pending human sign-off**.
+- **Status**: All 5 additional read-only checks executed; T05 formal human sign-off recorded on 2026-11-26, as recorded in [`specs/three-source-normalized-catalog/verification.md`](../../specs/three-source-normalized-catalog/verification.md).
 
 ## Summary of Results
 
