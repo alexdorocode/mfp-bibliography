@@ -34,8 +34,8 @@ def _run_builder(script_rel: str, out_dir: Path) -> None:
 
 def test_governance_bundle_deterministic_and_verbatim(tmp_path: Path) -> None:
     script = "scripts/build_audit_bundles/build_governance_bundle.py"
-    d1 = tmp_path / "run1"
-    d2 = tmp_path / "run2"
+    d1 = tmp_path / "r1" / "bundle"
+    d2 = tmp_path / "r2" / "bundle"
 
     _run_builder(script, d1)
     time.sleep(0.02)
@@ -63,8 +63,8 @@ def test_governance_bundle_deterministic_and_verbatim(tmp_path: Path) -> None:
 
 def test_data_quickgo_bundle_deterministic_and_verbatim(tmp_path: Path) -> None:
     script = "scripts/build_audit_bundles/build_data_quickgo_bundle.py"
-    d1 = tmp_path / "run1"
-    d2 = tmp_path / "run2"
+    d1 = tmp_path / "r1" / "bundle"
+    d2 = tmp_path / "r2" / "bundle"
 
     _run_builder(script, d1)
     time.sleep(0.02)
