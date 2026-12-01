@@ -65,6 +65,7 @@ When navigating documentation, agents must observe the following precedence hier
 1. **Draft vs Approved**: Documents marked "Draft", "Borrador", or "Proposta de revisió" (including maintained proposals like `docs/roadmap/core/experimental-master-proposal.md` and archived historical drafts like `experiment-guio-v2.md` and `01_dossier_experimento.md`) are proposals for human review. Archival relocation preserves provenance but does not confer approval; they remain advisory proposals and do NOT authorize implementation or architectural changes.
 2. **Audit Status**: Audit reports (such as `docs/audits/2026-11-06_repository-sdd-functional-normalization-audit.md`) contain evidence and recommendations. They are NOT approved specifications and must not be treated as implementation mandates.
 3. **No Silent Supersession**: A newer file or higher version number never overrides an accepted ADR without a formally accepted superseding ADR.
+4. **Derived & Regenerable Artifacts (`analysis/`, `exports/`)**: Outputs under `analysis/` and [`exports/`](exports/README.md) are derived, regenerable audit/context artifacts (ignored by `.gitignore`) and must **never** be treated as authoritative sources of truth.
 
 ---
 

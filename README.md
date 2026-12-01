@@ -103,6 +103,8 @@ Note: `.gitignore` ignores `data/*`; only files tracked before that rule remain 
   - [Catalog Implementation Plan](docs/roadmap/mfp-catalog-implementation-plan.md): approved baseline roadmap for candidate catalog releases.
 - **Governance & Operations**:
   - [Release Policy](docs/release-policy.md) | [Source Claims Contract](docs/source-claims-contract.md) | [Maintenance Guide](docs/maintenance/technical-maintenance-guide.md)
+- **Derived & Regenerable Artifacts** (ignored by `.gitignore`, never sources of truth):
+  - `analysis/`: offline audit and enrichment tables; [`exports/`](exports/README.md): regenerable review/LLM context bundles.
 
 ## Licensing
 
