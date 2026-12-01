@@ -13,3 +13,5 @@ data/curated/*
 !data/curated/*.schema.json
 /analysis/
 /bibliography/
+exports/*/
+!exports/README.md
