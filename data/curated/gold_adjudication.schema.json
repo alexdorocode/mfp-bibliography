@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alexdorocode/mfp-bibliography/blob/main/data/curated/gold_adjudication.schema.json",
+  "title": "MFP Gold Adjudication Record",
+  "description": "Append-only human literature adjudication record for MFP_GroundTruthSeed / MFP_GroundTruthData under ADR-010 (D1-D5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adjudication_id",
+    "protein_id",
+    "source_record_ids",
+    "admissibility_status",
+    "priority_tier",
+    "reviewer_id",
+    "review_role",
+    "review_date",
+    "inspected_pmids",
+    "assay_independence",
+    "f1_verified_summary",
+    "f2_verified_summary",
+    "exclusion_or_indeterminate_reason",
+    "adjudication_version",
+    "notes"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "admissibility_status": {
+            "const": "admissible"
+          }
+        },
+        "required": [
+          "admissibility_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review_duration_minutes",
+          "adjudication_class"
+        ],
+        "properties": {
+          "review_duration_minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "adjudication_class": {
+            "type": "string",
+            "enum": [
+              "strict_moonlighting",
+              "broad_multifunctional",
+              "not_supported",
+              "indeterminate"
+            ]
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "exclusion_or_indeterminate_reason"
+        ],
+        "properties": {
+          "exclusion_or_indeterminate_reason": {
+            "type": "string",
+            "enum": [
+              "paywall",
+              "domain_fusion",
+              "isoform_ambiguity",
+              "no_experimental_assay",
+              "other"
+            ]
+          },
+          "review_duration_minutes": false,
+          "adjudication_class": false
+        }
+      }
+    }
+  ],
+  "properties": {
+    "adjudication_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique immutable identifier for this append-only adjudication entry."
+    },
+    "protein_id": {
+      "type": "string",
+      "pattern": "^MFP:U:[0-9a-f]{16}$",
+      "description": "Canonical UniProt-derived protein entity identifier (no null/quarantined IDs)."
+    },
+    "source_record_ids": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Semicolon-space delimited list of catalog source_record_ids inspected."
+    },
+    "admissibility_status": {
+      "type": "string",
+      "enum": [
+        "admissible",
+        "excluded_unresolved_identity",
+        "excluded_no_primary_ref",
+        "excluded_single_function"
+      ]
+    },
+    "priority_tier": {
+      "type": "string",
+      "enum": [
+        "P1_func_pmids_both",
+        "P2_record_ref_confirmed",
+        "P3_other_admissible"
+      ],
+      "description": "Operational queue ordering tier only; never biological evidence."
+    },
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human reviewer identifier (e.g. alex_doro)."
+    },
+    "review_role": {
+      "type": "string",
+      "enum": [
+        "primary_review",
+        "second_read_audit"
+      ]
+    },
+    "review_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "review_duration_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Measured human review duration in minutes for calibration."
+    },
+    "inspected_pmids": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Semicolon-space delimited PMIDs actually read (e.g. 'PMID:11997391'), or null if inadmissible."
+    },
+    "assay_independence": {
+      "type": "string",
+      "enum": [
+        "separate_papers",
+        "separate_assays_same_paper",
+        "single_assay_insufficient",
+        "not_assessable"
+      ]
+    },
+    "f1_verified_summary": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Verified summary of function 1 with paper locator (section/figure/table), or null if not supported/indeterminate."
+    },
+    "f2_verified_summary": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Verified summary of function 2 with paper locator (section/figure/table), or null if not supported/indeterminate."
+    },
+    "adjudication_class": {
+      "type": "string",
+      "enum": [
+        "strict_moonlighting",
+        "broad_multifunctional",
+        "not_supported",
+        "indeterminate"
+      ]
+    },
+    "exclusion_or_indeterminate_reason": {
+      "type": ["string", "null"],
+      "enum": [
+        "paywall",
+        "domain_fusion",
+        "isoform_ambiguity",
+        "no_experimental_assay",
+        "other",
+        null
+      ]
+    },
+    "adjudication_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Protocol version tag (e.g. 'gold_protocol_v0.1')."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "minLength": 1
+    }
+  }
+}

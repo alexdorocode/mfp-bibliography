@@ -1,0 +1,4 @@
+source_id,proteins_ge2_claims_with_go,intra_aspect_calculable_proteins,inter_aspect_only_proteins,role_breakdown
+SRC_MOONPROT,0,0,0,ordinal_F1_vs_F2
+SRC_PLANTMP,109,86,5,"{""both_roles_have_go"": 91, ""single_role_only_go"": 18}"
+SRC_MULTITASKPROTDB_II,674,612,38,"{""both_roles_have_go"": 650, ""single_role_only_go"": 24}"

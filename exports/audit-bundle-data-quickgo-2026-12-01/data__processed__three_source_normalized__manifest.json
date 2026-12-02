@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "three_source_claims.csv": {
+      "sha256": "b49fd8cd8813c4f6b4920f0d5a2812226c15d25d8660efb82102e2d614fa3cd5",
+      "size_bytes": 1725804
+    },
+    "three_source_coverage.csv": {
+      "sha256": "a35da8836cc2fbad87ebaa5ec3776c4e10dff30a3b3e3d9ef6d956378e1a4344",
+      "size_bytes": 198286
+    },
+    "three_source_f1_f2_view.csv": {
+      "sha256": "d3ef3cbd9af216b67ae4c58b43c5178cdf6dbd9fecf1f4d698cb436560c4bad8",
+      "size_bytes": 579193
+    },
+    "three_source_go_annotations.csv": {
+      "sha256": "7628cc7a739cb9ceb084442fe9fb2f6e3926d4b818f7097413f1aa6658adf537",
+      "size_bytes": 7469867
+    }
+  },
+  "code_provenance": {
+    "SRC_MOONPROT": {
+      "annotation_scheme": "MFPB_SOURCE_GO_ANNOTATION_V1",
+      "claim_scheme": "MFPB_FUNCTIONAL_CLAIM_V1",
+      "extraction_method": "extract_moonprot_claims_v0.1"
+    },
+    "SRC_MULTITASKPROTDB_II": {
+      "annotation_scheme": "MFPB_SOURCE_GO_ANNOTATION_V1",
+      "claim_scheme": "MFPB_FUNCTIONAL_CLAIM_V1",
+      "extraction_method": "extract_multitask_claims_v0.1"
+    },
+    "SRC_PLANTMP": {
+      "annotation_scheme": "MFPB_SOURCE_GO_ANNOTATION_V1",
+      "claim_scheme": "MFPB_FUNCTIONAL_CLAIM_V1",
+      "extraction_method": "extract_plantmp_claims_v0.1"
+    }
+  },
+  "counts": {
+    "by_source": {
+      "SRC_MOONPROT": 702,
+      "SRC_MULTITASKPROTDB_II": 694,
+      "SRC_PLANTMP": 112
+    },
+    "claims": 3112,
+    "eligible_rows": 1446,
+    "extraction_errors": 0,
+    "f1_f2_view_rows": 1508,
+    "go_annotations": 27774,
+    "quarantined_rows": 62,
+    "total_coverage_rows": 1508
+  },
+  "dataset_name": "MFP_ThreeSourceNormalized",
+  "extraction_errors": [],
+  "governing_adr": "ADR-009",
+  "manifest_version": "1.0.0",
+  "validation": {
+    "annotations_validated": 27774,
+    "claims_validated": 3112,
+    "coverage_validated": 1508,
+    "f1_f2_view_validated": 1508
+  }
+}
