@@ -18,16 +18,19 @@ To ensure compliance with repository governance, agents must distinguish:
    - Five-source catalog candidate packaging and offline cryptographic verification under [ADR-006](docs/decisions/ADR-006-coverage-only-moonprot-status-rows.md) and candidate release `v0.3.0`.
    - Milestone exclusion: External bibliographic relations and GO enrichment are formally descoped from the catalog baseline per [ADR-007](docs/decisions/ADR-007-v1-scope-descope-bibliographic-relations.md).
    - Bounded three-source normalized functional catalog (`MFP_ThreeSourceNormalized`) covering all 1,508 frozen records of MoonProt, MultitaskProtDB-II, and PlantMP under [ADR-009](docs/decisions/ADR-009-three-source-normalized-catalog.md) (accepted; MVP executed and verified 2026-11-26).
-   - Decisions with Status `Proposed` (currently ADR-010 and ADR-011) are part of the approved scope only after they are accepted by a human. Until then they authorize nothing.
+   - Bounded descriptive GO-metrics increment (`MFP_GoMetricsDescriptive`) under [ADR-011](docs/decisions/ADR-011-go-metrics-descriptive-increment.md).
+   - Decisions with Status `Proposed` (currently ADR-010) are part of the approved scope only after they are accepted by a human. Until then they authorize nothing.
 3. **Currently Authorized Tasks**:
    - Specification authoring, contract definition, and documentation preparation, including Proposed ADRs and proposal documents, which never authorize implementation.
    - Completed: the isolated offline build of `data/processed/three_source_normalized/` (tasks T01-T05 of [`specs/three-source-normalized-catalog/`](specs/three-source-normalized-catalog/tasks.md) under [ADR-009](docs/decisions/ADR-009-three-source-normalized-catalog.md); manifest SHA-256 `58de798dae24dd447272b888315fba3e84ec5942b20b613fdc70a7757d50f634`). Any further change to that package requires a new scoped increment and explicit human sign-off.
+   - Tasks T01-T10 of `specs/go-metrics-descriptive/tasks.md`, one at a time, each only with explicit user authorization and strictly inside the write boundaries of that task. External inputs are read-only and pinned by manifest (section 1.3). Environment creation requires explicit authorization (section 6).
    - Other implementation code, automated schema writes, pipeline execution, and scientific analysis remain **NOT authorized** without explicit human sign-off on a scoped increment.
 
 ### 1.2 Explicit Non-Goals (Out of Scope)
 - Machine learning model training, feature engineering, classification benchmarks, or embedding generation (reserved for downstream repositories per [ADR-001](docs/decisions/ADR-001-repository-scope.md)).
 - Constructing verified negative control sets (Non-Multifunctional Proteins / NMF). **BioData is a contextual reference population, NEVER a verified negative class**.
 - Web scraping, live network crawling, or unverified database synchronization during automated builds.
+- Descriptive GO metrics computed under ADR-011 (term depth, information content, pairwise distances, permutation results) are analysis outputs. They are not model features, labels, benchmark membership or Gold adjudication, and must never be used as inputs to training or to the assignment of a benchmark role (ADR-004, ADR-010).
 
 ### 1.3 Non-Versioned Work Areas and External Inputs
 
@@ -101,6 +104,7 @@ No agent may write, edit, or refactor implementation code without an approved, s
 3. **Scoped Implementation**: Code changes strictly confined to the allowed files declared in each task.
 4. **Offline Verification**: All tests and validation scripts must execute and pass offline.
 5. **Human Review**: Completed increment submitted for human sign-off.
+6. **Pre-specification**: Parameters that a study sheet freezes before inspecting results (thresholds, seeds, replicate counts, primary tests) must not be edited afterwards. Corrections go into a dated errata appendix that states the reason and whether the result had been inspected.
 
 ### 4.2 Explicit Write Boundaries
 Every modification must adhere strictly to task-level write boundaries:
@@ -146,6 +150,8 @@ Unless explicitly authorized in writing by the user for a specific task, agents 
 - Delete, overwrite, or rename immutable raw datasets, existing releases, or accepted ADRs.
 
 A user prompt that explicitly requests a bounded read-only audit (stating no network and no file creation) counts as written authorization for that audit only.
+
+Under ADR-011 an agent may stream a pinned external annotation file for an explicitly requested task without decompressing it to disk, but must not download, replace or modify any external input.
 
 ---
 
