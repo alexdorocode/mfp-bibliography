@@ -1,3 +1,5 @@
+> **Status: DRAFT. This is not the ADR-009 specification package.** The approved, executed and signed package for ADR-009 is `specs/three-source-normalized-catalog/`. This directory is a separate draft of a v1 release contract with open decisions and authorizes nothing.
+
 # Specification: `MFP_ThreeSourceNormalized` v1 Release Contract
 
 - **Status**: Draft (Not Authorized for Execution)
