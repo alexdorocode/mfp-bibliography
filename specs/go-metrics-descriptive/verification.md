@@ -23,3 +23,8 @@
 | 9 | `NOT` rows excluded in a test with a synthetic GAF column 4 line | Synthetic GAF `NOT` test result | Pending |
 | — | Negative-distance regression test | Regression test result | Pending |
 | — | Human review | Explicit sign-off record | Pending |
+| T11 (i) | All existing tests pass unmodified and `is_a`-only outputs remain byte-identical | Offline `pytest` run and SHA-256 comparison | Pending |
+| T11 (ii) | Toy DAG with `part_of` matches hand-computed Wang values (`w_is_a = 0.8`, `w_part_of = 0.6`) | `pytest tests/go_metrics/test_relations.py` | Pending |
+| T11 (iii) | Ancestor closure with `part_of` remains strictly within the same OBO `namespace` | `pytest tests/go_metrics/test_relations.py` | Pending |
+| T11 (iv) | `goatools` cannot verify Wang with `part_of`: verified against hand-computed toy DAG values | Documented hand-computed verification record | Pending |
+| T11 (v) | Run manifest records the active relation set (`is_a` vs `is_a+part_of`) | Run manifest schema/output inspection | Pending |

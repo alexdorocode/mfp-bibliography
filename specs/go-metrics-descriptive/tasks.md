@@ -15,5 +15,10 @@
 | T08 | Bounded-memory single-pass streaming IC from GAF 236 and GPI 236 (no disk decompression) | `src/go_metrics_descriptive/ic.py`, `data/processed/go_metrics_s_go_01/`, `tests/go_metrics/test_ic.py` | Individual human sign-off; `T01`, `T03` |
 | T09 | Track P runner (`ALL_ELIGIBLE`, `EXP_CLASSIC`, `EXP_HIGH`, `200`-replicate reduction control) | `src/go_metrics_descriptive/runners/track_p.py`, `data/processed/go_metrics_s_go_01/` | Individual human sign-off; `T06`, `T08` |
 | T10 | Run manifest (referencing `external-inputs.manifest.json` SHA-256), `PYTHONHASHSEED=0`/`42` determinism checks, and `verification.md` record | `src/go_metrics_descriptive/manifest.py`, `data/processed/go_metrics_s_go_01/`, `specs/go-metrics-descriptive/verification.md` | Individual human sign-off; `T07`, `T09` |
+| T11 | `part_of` sensitivity: relation-set option in ontology and metrics (`tests/go_metrics/test_*.py` existing tests unmodified) | `src/go_metrics_descriptive/ontology.py`, `src/go_metrics_descriptive/metrics.py`, `tests/go_metrics/test_relations.py` | Individual human sign-off; `T02`, `T04` (committed); consumed optionally by `T07`, `T09` |
 
 Each task is strictly confined to its allowed write boundary, closes with the handoff summary format of `AGENTS.md` section 7, and requires explicit human sign-off before the next task starts.
+
+## Amendments
+
+- **2026-12-02**: Added `T11` (`part_of` sensitivity: relation-set option in ontology and metrics) to support the declared `is_a + part_of` sensitivity for Wang (`w_part_of = 0.6`) in `STUDY-GO-01` sections 7–8 and `HANDOFF-GO-METRICS-01` section 4, without modifying primary `is_a`-only results or existing tests.

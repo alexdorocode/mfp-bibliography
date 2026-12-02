@@ -14,9 +14,9 @@
 
 ## Staging
 
-- **Stage A (no external data)**: Toy DAG, metrics, `NOT` exclusion and source-precedence synthetic tests.
-- **Stage B (Track F)**: Source-native tables (`data/processed/three_source_normalized/`), Gate G-F evaluation (`>=200` proteins in `MF`), and term-resolution report, using thresholds frozen in `STUDY-GO-01` section 0 and `S-GO-01_appendixB_errata_2026-12-02.md`.
-- **Stage C (IC & Track P)**: Streaming IC and Track P dispersion on GAF 236 / GPI 236.
+- **Stage A (no external data)**: Toy DAG, metrics, `NOT` exclusion and source-precedence synthetic tests, plus `T11` (`part_of` relation-set option in ontology and Wang metrics, before `T07` and `T09` executions).
+- **Stage B (Track F)**: Source-native tables (`data/processed/three_source_normalized/`), Gate G-F evaluation (`>=200` proteins in `MF`), and term-resolution report, using thresholds frozen in `STUDY-GO-01` section 0 and `S-GO-01_appendixB_errata_2026-12-02.md`. Primary `is_a`-only runs execute first; declared `part_of` sensitivity executes after the primary runs.
+- **Stage C (IC & Track P)**: Streaming IC (`is_a` propagation only) and Track P dispersion on GAF 236 / GPI 236. Primary `is_a`-only runs execute first; declared `part_of` sensitivity executes after the primary runs.
 
 ## Dependencies
 
