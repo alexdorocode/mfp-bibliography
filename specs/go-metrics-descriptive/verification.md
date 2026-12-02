@@ -1,3 +1,11 @@
+## Environment (recorded 2026-12-02)
+
+- Path (outside the repository): `~/envs/mfp-go-metrics`, Python 3.12.13 (pyenv), created with `python3.12 -m venv`.
+- Installed with `pip install goatools numpy scipy pytest` from PyPI; full freeze in `environment-freeze.txt`.
+- Main versions: goatools 1.6.9, numpy 2.5.5, scipy 1.18.1, pytest 9.2.0.
+- goatools loads `go-basic.obo` (2026-07-26, SHA-256 `b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc`) with 51,986 entries (`load_obsolete=True`).
+- pandas and statsmodels are transitive dependencies of goatools and must not be imported by this package.
+
 # Verification: Descriptive GO Metrics Increment
 
 - **Status**: Template. All checks are pending; nothing has been executed.
