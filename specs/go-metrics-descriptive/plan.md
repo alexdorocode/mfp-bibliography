@@ -1,28 +1,36 @@
 # Plan: Descriptive GO Metrics Increment
 
-- **Status**: Proposed (depends on ADR-011 and the specification)
+- **Status**: Proposed (depends on `ADR-011` rev. 2 and [`spec.md`](spec.md))
+- **Date**: 2026-12-01 (updated 2026-12-02)
 
 ## Approach
 
-1. **Inputs and integrity.** Manifest of external files (path, size, SHA-256); hash verification as the first step of every run.
-2. **Core library.** OBO parser and DAG utilities, then metric functions with null states, each validated on a hand-computed toy DAG before touching real data.
-3. **Preparation layer.** Term preparation shared by both tracks.
-4. **IC layer.** One streaming pass over GAF 236 and GPI 236 produces term counts for the three evidence conditions.
-5. **Analysis layer.** Permutation engine and role contrasts for Track F; dispersion and count-matched reduction for Track P.
-6. **Outputs.** Long-format tables and manifest; determinism checks.
+1. **Inputs and integrity.** Pin external inputs (`go-basic.obo`, GAF 236, GPI 236, Swiss-Prot 2026_04), the ADR-009 catalog manifest, and the three `analysis/positives_v1_enrichment/` artifacts in [`external-inputs.manifest.json`](external-inputs.manifest.json); verify all SHA-256 digests as the first step of every run.
+2. **Core library.** OBO parser and DAG utilities, then metric functions (MBL, Wang, Lin) with null states, each validated on a hand-computed toy DAG before touching real data.
+3. **Preparation layer.** Term preparation shared by both tracks, including `EXP_CLASSIC` (`EXP_CONVENTIONAL`) and `EXP_HIGH` (`EXP_EXTENDED`) equivalence, GAF column 4 `NOT` exclusion, and source precedence (`SRC_MULTITASKPROTDB_II` before `SRC_PLANTMP`, subject to open human decision on single-function fallback).
+4. **IC layer.** One single-pass streaming scan over `goa_uniprot_all.gaf.236.gz` and `goa_uniprot_all.gpi.236.gz` without decompressing to disk, filtered to the study accession sets with bounded memory, producing term counts under `ALL_ELIGIBLE` (`ND` excluded), `EXP_CLASSIC`, and `EXP_HIGH`.
+5. **Analysis layer.** Permutation engine (`PCG64`, seed `20261201`) and pre-specified exploratory tests (`E1–E3`) for Track F; dispersion and `200`-replicate count-matched term-count reduction control (`PCG64`, seed `20261201`) for Track P.
+6. **Outputs.** Long-format tables and a run manifest referencing the SHA-256 of `external-inputs.manifest.json`; byte-identical determinism checks under `PYTHONHASHSEED=0` and `42` (distinct from the statistical seed `20261201`).
 
 ## Staging
 
-Stage A (no external data): toy DAG, metrics, tests. Stage B: Track F on source-native tables. Stage C: IC and Track P on GAF 236. Gate G-F is evaluated at the end of Stage B preparation, using the thresholds frozen in `S-GO-01` section 0.
+- **Stage A (no external data)**: Toy DAG, metrics, `NOT` exclusion and source-precedence synthetic tests.
+- **Stage B (Track F)**: Source-native tables (`data/processed/three_source_normalized/`), Gate G-F evaluation (`>=200` proteins in `MF`), and term-resolution report, using thresholds frozen in `STUDY-GO-01` section 0 and `S-GO-01_appendixB_errata_2026-12-02.md`.
+- **Stage C (IC & Track P)**: Streaming IC and Track P dispersion on GAF 236 / GPI 236.
 
 ## Dependencies
 
-Separate environment with goatools, NumPy and SciPy (versions pinned with hashes). Installation needs network once, under explicit user authorization.
+Separate computational environment with `goatools`, `NumPy` (`PCG64`), and `SciPy` (versions pinned with hashes), created once under explicit human authorization. Runtime is strictly offline.
 
-## Testing strategy
+## Testing Strategy
 
-Specification test suites (symmetry, permutation and duplicate invariance, float tolerance, range bounds); toy DAG with hand-computed values; goatools cross-check; regression test for the known negative-distance case; byte-identical reruns under PYTHONHASHSEED=0 and 42; offline execution.
+- Specification test suites (symmetry, permutation and duplicate invariance, float tolerance, range bounds).
+- Toy DAG with hand-computed values; `goatools` cross-check; regression test for negative-distance fallback.
+- Synthetic GAF column 4 `NOT` exclusion test; synthetic source-precedence test (`MT` only, `PL` only, both, and `MT` single-function).
+- Byte-identical reruns under `PYTHONHASHSEED=0` and `42`; offline execution with no network or database access.
 
-## Risks
+## Risks & Open Decisions
 
-Wang may not be available in goatools (to be checked); GAF 236 streaming time and memory; July snapshot older than the UniProt 2026_04 accession perimeter; `db_subset` possibly absent in GPI data rows.
+- **Open human decision (`<pkg>`)**: Target isolated subpackage path not yet chosen (options: `src/mfp_bibliography/go_metrics/`, `src/go_metrics_descriptive/`, `src/mfp_bibliography/go_metrics_descriptive/`).
+- **Open human decision (source precedence fallback)**: Whether `SRC_PLANTMP` is used when `SRC_MULTITASKPROTDB_II` has only a single annotated function (`N=395` vs `N=396` in `MF`).
+- **Technical risks**: `Wang` availability in `goatools`; GAF 236 streaming memory/runtime (~12 min, ~9 GiB for naive `mawk` full-universe set vs bounded accession-filtered stream); July 2026 GOA snapshot older than UniProt `2026_04`.

@@ -1,0 +1,76 @@
+{
+  "manifest_version": "1.0.0",
+  "increment": "MFP_GoMetricsDescriptive",
+  "governing_adr": "docs/decisions/ADR-011-go-metrics-descriptive-increment.md (rev. 2, 2026-12-02)",
+  "status": "proposed_pending_human_verification",
+  "notes": "External files are kept outside the git tree; paths are local references to be verified by a human before committing. Analysis enrichment inputs are pinned by SHA-256 and never re-derived at runtime.",
+  "external_inputs": [
+    {
+      "id": "go_basic_obo",
+      "filename": "go-basic.obo",
+      "default_local_path": "../CONSTANTS/go-basic.obo",
+      "version": "data-version 2026-07-26",
+      "size_bytes": 32227785,
+      "sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc",
+      "audit_date": "2026-12-02"
+    },
+    {
+      "id": "goa_uniprot_all_gaf",
+      "filename": "goa_uniprot_all.gaf.236.gz",
+      "default_local_path": "../CONSTANTS/goa_uniprot_all.gaf.236.gz",
+      "version": "GAF 2.2, generated 2026-07-29, go-version 2026-07-26",
+      "size_bytes": 11714420656,
+      "sha256": "e83aace4c9d18b8b9953eba6f61fe7dcd2490f6e8d1138de539490f406a0b434",
+      "audit_date": "2026-12-02"
+    },
+    {
+      "id": "goa_uniprot_all_gpi",
+      "filename": "goa_uniprot_all.gpi.236.gz",
+      "default_local_path": "../CONSTANTS/goa_uniprot_all.gpi.236.gz",
+      "version": "GPI 1.2, generated 2026-07-28",
+      "size_bytes": 2699568772,
+      "sha256": "4d836f0ffa3478d271848a2331c21b02ab2257e23674c84fd341df19b939e0ed",
+      "audit_date": "2026-12-02"
+    },
+    {
+      "id": "uniprot_sprot_fasta",
+      "filename": "uniprot_sprot.fasta.gz",
+      "default_local_path": "../CONSTANTS/uniprot_sprot.fasta.gz",
+      "version": "UniProt 2026_04 (4 Nov 2026), 576,073 entries",
+      "size_bytes": 93867502,
+      "sha256": "ee99d69f61547d4730fb5e3f71fa574447fbf51f7e841704a3b0f18b98321ac5",
+      "audit_date": "2026-12-02"
+    }
+  ],
+  "pinned_repository_inputs": [
+    {
+      "id": "three_source_normalized_manifest",
+      "path": "data/processed/three_source_normalized/manifest.json",
+      "sha256": "58de798dae24dd447272b888315fba3e84ec5942b20b613fdc70a7757d50f634",
+      "audit_date": "2026-11-26"
+    }
+  ],
+  "pinned_enrichment_inputs": [
+    {
+      "id": "positives_v1_enriched",
+      "path": "analysis/positives_v1_enrichment/positives_v1_enriched.csv",
+      "size_bytes": 1236835,
+      "sha256": "1db7eb06e4b423887e2dec69c5b253cfe02b83720a034d39727c25670423e885",
+      "audit_date": "2026-12-02"
+    },
+    {
+      "id": "missing_or_inactive_accessions",
+      "path": "analysis/positives_v1_enrichment/missing_or_inactive_accessions.csv",
+      "size_bytes": 14103,
+      "sha256": "2dd8f1c519d8b0b648e515dcb89334350f1914a50cab6b52e24d09359a6fbc81",
+      "audit_date": "2026-12-02"
+    },
+    {
+      "id": "uniprot_batch_manifest",
+      "path": "analysis/positives_v1_enrichment/raw/uniprot_20261201_111538Z/batch_manifest.json",
+      "size_bytes": 15732,
+      "sha256": "7ef84273b4e1db5fcbbca31e7b167a7433ffefea37c0f6401e66fdaf3dcd7577",
+      "audit_date": "2026-12-02"
+    }
+  ]
+}

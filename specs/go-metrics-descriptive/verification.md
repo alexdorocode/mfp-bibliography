@@ -2,15 +2,16 @@
 
 - **Status**: Template. All checks are pending; nothing has been executed.
 
-| Check | Command or evidence | Result |
-|---|---|---|
-| Frozen artifacts unchanged | Hash comparison of `releases/`, `data/raw/`, ADR-009 outputs | Pending |
-| External inputs match manifest | SHA-256 of OBO, GAF 236, GPI 236 | Pending |
-| Toy DAG tests | Offline test run | Pending |
-| Specification test suites | Offline test run | Pending |
-| goatools cross-check | Documented differences | Pending |
-| Negative-distance regression | Test result | Pending |
-| Byte-identical reruns | PYTHONHASHSEED=0 and 42 | Pending |
-| No network or database access in tests | Test configuration review | Pending |
-| Gate G-F report generated from frozen thresholds | Report file and hash | Pending |
-| Human review | Sign-off record | Pending |
+| ADR-011 Criterion | Check | Command or evidence | Result |
+|---|---|---|---|
+| 1 | Toy DAG tests pass with hand-computed values | Offline test run (`pytest tests/go_metrics/`) | Pending |
+| 2 | Specification test suites pass offline (incl. source-precedence synthetic cases & `200`-replicate control) | Offline test run (`pytest tests/go_metrics/`) | Pending |
+| 3 | `goatools` cross-check documented | Cross-check output and documented differences | Pending |
+| 4 | Byte-identical reruns under two hash seeds (`PYTHONHASHSEED=0` and `42`; statistical seed `20261201`, `PCG64`) | SHA-256 comparison of outputs across both hash seeds | Pending |
+| 5 | No network or database access in tests | Offline test configuration review | Pending |
+| 6 | Manifest hashes of external & pinned inputs verified (`external-inputs.manifest.json` SHA-256 in run manifest) | SHA-256 verification of OBO, GAF 236, GPI 236, Swiss-Prot `2026_04`, ADR-009 manifest, and `analysis/` inputs | Pending |
+| 7 | No existing frozen artifact changed | SHA-256 comparison of `releases/`, `data/raw/`, `data/curated/audit/`, accepted ADRs, and ADR-009 outputs | Pending |
+| 8 | Gate G-F report (`>=200` MF) and term-resolution report generated from frozen thresholds (`STUDY-GO-01` + `S-GO-01_appendixB_errata_2026-12-02.md`) | Report files and SHA-256 digests | Pending |
+| 9 | `NOT` rows excluded in a test with a synthetic GAF column 4 line | Synthetic GAF `NOT` test result | Pending |
+| — | Negative-distance regression test | Regression test result | Pending |
+| — | Human review | Explicit sign-off record | Pending |
