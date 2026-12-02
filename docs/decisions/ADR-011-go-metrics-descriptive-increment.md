@@ -37,7 +37,7 @@
    The pinned-input manifest is a versioned, reviewed file `specs/go-metrics-descriptive/external-inputs.manifest.json`; each run manifest records its SHA-256.
 
 3. Outputs go to an isolated directory (`data/processed/go_metrics_s_go_01/`) with a run manifest. Nothing in `releases/`, `data/raw/`, `data/curated/audit/`, accepted ADRs or ADR-009 outputs is modified.
-4. Code lives in one isolated subpackage with its own tests, a defined interface (`HANDOFF-GO-METRICS-01`), and no dependency on catalog build code or on CBBIO. goatools is used to parse the ontology and to cross-check results; NumPy and SciPy are used for statistics.
+4. Code lives in one isolated subpackage with its own tests, a defined interface (`HANDOFF-GO-METRICS-01`), and no dependency on catalog build code or on CBBIO. The package is `src/go_metrics_descriptive/`. goatools is used to parse the ontology and to cross-check results; NumPy and SciPy are used for statistics.
 5. An SDD package `specs/go-metrics-descriptive/` (spec, plan, tasks, verification) defines tasks with explicit write boundaries; each task needs its own authorization.
 6. The computational environment is separate from the catalog verification environment and is created once under explicit user authorization. No network or database access at runtime. External annotation files are read as a stream, filtered by the accession sets of the study, without decompressing to disk; the implementation must bound its memory.
 7. Scientific invariants stay in force: no fabricated GO mappings; the aspect of an explicit GO id is read from the ontology namespace (a deterministic lookup); obsolete terms without replacement are excluded and reported, not remapped; NOT annotations are never positive (GAF column 4 is parsed for `NOT`); absence of annotation is not absence of function; BioData is never a verified negative class; protein-level GO annotations (MoonProt) are not attributed to individual functions; metric scores are not scientific labels, evidence tiers or benchmark roles (ADR-004) and are not Gold adjudication (ADR-010).
@@ -88,4 +88,4 @@ Negative or control sets, ML training or embeddings, MultifacetedProtDB and Moon
 
 ## Open decisions
 
-Name of the code package (`<pkg>`); advisor review of `STUDY-GO-01`. Resolved on 2026-12-02: the canonical package of ADR-009 is `specs/three-source-normalized-catalog/`; `specs/three-source-normalized-catalog-v1/` is a draft of a separate v1 release contract (status banner added).
+Advisor review of `STUDY-GO-01`. Resolved on 2026-12-02: the canonical package of ADR-009 is `specs/three-source-normalized-catalog/`; `specs/three-source-normalized-catalog-v1/` is a draft of a separate v1 release contract (status banner added).
