@@ -1,6 +1,6 @@
 # Plan: Descriptive GO Metrics Increment
 
-- **Status**: Proposed (depends on `ADR-011` rev. 2 and [`spec.md`](spec.md))
+- **Status**: Approved 2026-12-02 by Àlex Dominguez i Rodriguez (depends on `ADR-011` rev. 2, accepted, and [`spec.md`](spec.md)).
 - **Date**: 2026-12-01 (updated 2026-12-02)
 
 ## Approach

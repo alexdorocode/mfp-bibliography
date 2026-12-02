@@ -1,6 +1,6 @@
 # Tasks: Descriptive GO Metrics Increment
 
-- **Status**: Proposed. No task is authorized until `ADR-011` (rev. 2) is accepted **and** each individual task receives explicit human authorization.
+- **Status**: Approved 2026-12-02 by Àlex Dominguez i Rodriguez. `ADR-011` is accepted; no task is authorized until it receives explicit human authorization individually.
 - Confirmed paths (human decisions 2026-12-02): `src/go_metrics_descriptive/`, `tests/go_metrics/`, `data/processed/go_metrics_s_go_01/`.
 
 | ID | Task | Allowed write boundary (exclusive) | Authorization & Depends on |

@@ -1,6 +1,6 @@
 # Specification: Descriptive GO Metrics Increment (`MFP_GoMetricsDescriptive`)
 
-- **Status**: Proposed (depends on `ADR-011`, rev. 2)
+- **Status**: Approved 2026-12-02 by Àlex Dominguez i Rodriguez (depends on `ADR-011` rev. 2, accepted).
 - **Date**: 2026-12-01 (updated 2026-12-02)
 - **Scientific design**: `STUDY-GO-01` (`S-GO-01`) v0.2.0 and `S-GO-01_appendixB_errata_2026-12-02.md` in `mfp-research-plan` (status `proposed`, no advisor agreement)
 - **Contract**: `HANDOFF-GO-METRICS-01` v0.2.0
