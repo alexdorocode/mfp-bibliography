@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-12-01
-- **Accepted**: 2026-12-02 by <Àlex Dominguez i Rodriguez>
+- **Accepted**: 2026-12-02 by Àlex Dominguez i Rodriguez
 - **Revision**: rev. 2, 2026-12-02
 - **Deciders**: Scientific Lead, Repository Maintainers
 
