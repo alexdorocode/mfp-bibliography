@@ -1,7 +1,8 @@
 # ADR-011: Bounded Scope Extension for a Descriptive GO-Metrics Increment
 
-- **Status**: Proposed (not accepted; pending human sign-off)
+- **Status**: Accepted
 - **Date**: 2026-12-01
+- **Accepted**: 2026-12-02 by <Àlex Dominguez i Rodriguez>
 - **Revision**: rev. 2, 2026-12-02
 - **Deciders**: Scientific Lead, Repository Maintainers
 
@@ -14,7 +15,7 @@
 - The inputs for Track F (three-source normalized tables, protein identifiers, quarantine register) are in this repository.
 - Read-only audits of 2026-12-01 and 2026-12-02 verified the frozen manifests and the external inputs listed below, and showed that the single-pass streaming of the 11.7 GB annotation file takes about 12 minutes, with a peak of about 9 GiB of memory for a naive implementation.
 
-## Decision (proposed)
+## Decision
 
 1. Authorize one bounded increment, `MFP_GoMetricsDescriptive`, implementing GO semantic metrics and the within-protein permutation analysis defined in `STUDY-GO-01`. Outputs are descriptive statistics and the pre-specified exploratory tests of that sheet (permutation, signed-rank and sign tests, bootstrap intervals). They are never labels, classes, validated thresholds or Gold adjudication.
 2. Inputs, all kept outside git and pinned by a versioned manifest (path, size, SHA-256, upstream version and date). Only a human downloads external files. Values below were reported by the audit of 2026-12-02 and must be re-verified by a human before the manifest is committed.
