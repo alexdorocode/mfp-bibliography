@@ -34,7 +34,9 @@
 | `missing_or_inactive_accessions.csv` | `2dd8f1c519d8b0b648e515dcb89334350f1914a50cab6b52e24d09359a6fbc81` |
 | `raw/uniprot_20261201_111538Z/batch_manifest.json` | `7ef84273b4e1db5fcbbca31e7b167a7433ffefea37c0f6401e66fdaf3dcd7577` |
 
-3. Outputs go to an isolated directory (proposed `data/processed/go_metrics_s_go_01/`) with a run manifest. Nothing in `releases/`, `data/raw/`, `data/curated/audit/`, accepted ADRs or ADR-009 outputs is modified.
+   The pinned-input manifest is a versioned, reviewed file `specs/go-metrics-descriptive/external-inputs.manifest.json`; each run manifest records its SHA-256.
+
+3. Outputs go to an isolated directory (`data/processed/go_metrics_s_go_01/`) with a run manifest. Nothing in `releases/`, `data/raw/`, `data/curated/audit/`, accepted ADRs or ADR-009 outputs is modified.
 4. Code lives in one isolated subpackage with its own tests, a defined interface (`HANDOFF-GO-METRICS-01`), and no dependency on catalog build code or on CBBIO. goatools is used to parse the ontology and to cross-check results; NumPy and SciPy are used for statistics.
 5. An SDD package `specs/go-metrics-descriptive/` (spec, plan, tasks, verification) defines tasks with explicit write boundaries; each task needs its own authorization.
 6. The computational environment is separate from the catalog verification environment and is created once under explicit user authorization. No network or database access at runtime. External annotation files are read as a stream, filtered by the accession sets of the study, without decompressing to disk; the implementation must bound its memory.
@@ -86,4 +88,4 @@ Negative or control sets, ML training or embeddings, MultifacetedProtDB and Moon
 
 ## Open decisions
 
-Directory names; manifest location for external inputs; advisor review of `STUDY-GO-01`; which of `specs/three-source-normalized-catalog/` (4 files, referenced by `AGENTS.md`) and `specs/three-source-normalized-catalog-v1/` (5 files incl. `data-dictionary.md`, tracked, divergent) is canonical; to be settled by a human.
+Name of the code package (`<pkg>`); advisor review of `STUDY-GO-01`. Resolved on 2026-12-02: the canonical package of ADR-009 is `specs/three-source-normalized-catalog/`; `specs/three-source-normalized-catalog-v1/` is a draft of a separate v1 release contract (status banner added).
